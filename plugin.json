@@ -1,0 +1,95 @@
+{
+  "$schema": "https://grafana.com/schemas/plugin.json",
+  "id": "greg00r-maintenance-app",
+  "type": "app",
+  "name": "Maintenance",
+  "backend": true,
+  "executable": "gpx_greg00r_maintenance_app",
+  "autoEnabled": false,
+  "state": "alpha",
+  "includes": [
+    {
+      "type": "page",
+      "name": "Maintenance",
+      "path": "/a/greg00r-maintenance-app",
+      "addToNav": true,
+      "defaultNav": true,
+      "icon": "calendar-alt",
+      "action": "greg00r-maintenance-app.maintenance:read"
+    }
+  ],
+  "roles": [
+    {
+      "role": {
+        "name": "Maintenance Viewer",
+        "description": "Can view maintenance windows.",
+        "permissions": [
+          {
+            "action": "greg00r-maintenance-app.maintenance:read"
+          }
+        ]
+      },
+      "grants": ["Viewer", "Editor", "Admin"]
+    },
+    {
+      "role": {
+        "name": "Maintenance Editor",
+        "description": "Can create and edit maintenance windows.",
+        "permissions": [
+          {
+            "action": "greg00r-maintenance-app.maintenance:read"
+          },
+          {
+            "action": "greg00r-maintenance-app.maintenance:write"
+          }
+        ]
+      },
+      "grants": ["Editor", "Admin"]
+    },
+    {
+      "role": {
+        "name": "Maintenance Approver",
+        "description": "Can approve, reject, delete and configure maintenance windows.",
+        "permissions": [
+          {
+            "action": "greg00r-maintenance-app.maintenance:read"
+          },
+          {
+            "action": "greg00r-maintenance-app.maintenance:write"
+          },
+          {
+            "action": "greg00r-maintenance-app.maintenance:approve"
+          },
+          {
+            "action": "greg00r-maintenance-app.maintenance:admin"
+          }
+        ]
+      },
+      "grants": ["Admin"]
+    }
+  ],
+  "info": {
+    "description": "Manage maintenance windows using Grafana annotations tagged with maintenance.",
+    "author": {
+      "name": "greg00r"
+    },
+    "keywords": ["maintenance", "annotations", "calendar"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [
+      {
+        "name": "documentation",
+        "url": "https://github.com/greg00r/greg00r-maintenance-app"
+      }
+    ],
+    "screenshots": [],
+    "updated": "2026-05-08",
+    "version": "0.1.0"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=11.6.0",
+    "plugins": []
+  }
+}

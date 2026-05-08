@@ -1,0 +1,17 @@
+services:
+  grafana:
+    image: grafana/grafana:11.6.0
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: greg00r-maintenance-app
+      GF_FEATURE_TOGGLES_ENABLE: externalServiceAccounts
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      MAINTENANCE_GRAFANA_URL: http://grafana:3000
+      MAINTENANCE_GRAFANA_TOKEN: ${MAINTENANCE_GRAFANA_TOKEN:-}
+      MAINTENANCE_CONTACT_POINTS_JSON: ${MAINTENANCE_CONTACT_POINTS_JSON:-[]}
+    volumes:
+      - ./:/var/lib/grafana/plugins/greg00r-maintenance-app
+      - ./provisioning:/etc/grafana/provisioning
