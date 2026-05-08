@@ -26,4 +26,5 @@ Open Grafana at `http://localhost:3000`, sign in with `admin/admin`, enable unsi
 
 - `GF_PLUGIN_APP_CLIENT_SECRET` service account flow requires Grafana app plugin IAM/external service accounts and must be verified for the target Grafana edition/version.
 - App plugin RBAC roles in this scaffold follow the current Grafana 11.6+ plugin tools shape; exact enforcement for backend resources should be verified in the deployment edition.
+- Grafana OSS fallback should use basic org roles: Viewer = read, Editor = write, Admin = approve/admin. This is less granular than Enterprise/Cloud RBAC and must be enforced in backend code before production.
 - Direct sending through Grafana Alerting contact points is marked `DO WERYFIKACJI`; this plugin uses backend webhooks/env-based contact references by default.

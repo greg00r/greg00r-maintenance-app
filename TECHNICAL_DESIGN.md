@@ -108,7 +108,23 @@ Przykład payloadu do Grafana annotations API:
 - Maintenance Editor: `read`, `write`.
 - Maintenance Approver: `read`, `write`, `approve`, `admin`.
 
-`DO WERYFIKACJI`: aktualny kształt RBAC dla app pluginów w dokumentacji Grafany wymaga Grafana `11.6+`. Egzekwowanie uprawnień w backend resource endpoints wymaga włączenia `externalServiceAccounts` i wdrożenia kontroli przez `authlib/authz`; scaffold opisuje architekturę i zabezpiecza na poziomie nav/include, ale produkcja powinna dodać twardy backend authz check.
+### Enterprise/Cloud RBAC i fallback OSS
+
+W Grafana Enterprise i Grafana Cloud plugin powinien używać fine-grained RBAC dla app pluginów. Role z `plugin.json` są przypięte przez `grants` do podstawowych ról:
+
+- `Viewer` -> Maintenance Viewer.
+- `Editor` -> Maintenance Editor.
+- `Admin` -> Maintenance Approver.
+
+W Grafana OSS nie należy zakładać dostępności Enterprise RBAC. Fallback powinien mapować podstawowe role organizacyjne Grafany:
+
+- Viewer: tylko podgląd.
+- Editor: tworzenie i edycja, nowy maintenance trafia do `pending_approval`.
+- Admin: approve/reject/delete/settings.
+
+Ograniczenie fallbacku: podstawowe role OSS są mniej granularne niż RBAC Enterprise/Cloud. To znaczy, że nie da się w samym OSS nadać np. jednej osobie roli Approver bez zrobienia jej Adminem organizacji albo bez własnej, backendowej warstwy autoryzacji.
+
+`DO WERYFIKACJI`: aktualny kształt RBAC dla app pluginów w dokumentacji Grafany wymaga Grafana `11.6+`. Egzekwowanie uprawnień w backend resource endpoints wymaga włączenia `externalServiceAccounts` i wdrożenia kontroli przez `authlib/authz`; scaffold opisuje architekturę i zabezpiecza na poziomie nav/include, ale produkcja powinna dodać twardy backend authz check. W OSS fallback musi być egzekwowany przez backend na podstawie roli organizacyjnej użytkownika, jeśli ta informacja jest dostępna w kontekście requestu pluginu.
 
 ## 6. Projekt UI
 
@@ -185,6 +201,7 @@ Grafana: `http://localhost:3000`, login `admin`, hasło `admin`.
 
 - Brak Node.js i Go w lokalnym środowisku uniemożliwił uruchomienie buildów w tej sesji.
 - RBAC backend resources wymaga docelowej weryfikacji z `externalServiceAccounts` i `authlib/authz`.
+- OSS fallback do Viewer/Editor/Admin jest zaprojektowany, ale wymaga twardego backend checku przed produkcją.
 - Service account token `GF_PLUGIN_APP_CLIENT_SECRET` wymaga konfiguracji Grafany; fallback to `MAINTENANCE_GRAFANA_TOKEN`.
 - W HA scheduler wymaga rozproszonego locka albo zewnętrznego workera, aby uniknąć podwójnych wysyłek.
 - Integracja z Jira linkiem jest przykładowa w UI i powinna dostać konfigurowalny base URL.
